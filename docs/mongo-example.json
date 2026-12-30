@@ -1,0 +1,34 @@
+{
+  "_id": "0134385677c64cd3a115ceb1d7ee808b",
+  "event": "0134385677c64cd3a115ceb1d7ee808b",
+  "thread": "e87376f467f9439499b30221d85a952a",
+  "visit": "V06",
+  "at": "2026-12-29T05:02:23.421379+00:00",
+  "input": "There is a burning smell",
+  "reply": "I’m escalating this safety concern immediately.",
+  "previous": "Details",
+  "status": "Urgent",
+  "extraction": {
+    "intent": "unknown",
+    "problem": "there is a burning smell",
+    "landmark": null,
+    "slot": null,
+    "ambiguous": false,
+    "urgent": true,
+    "opt_out": false,
+    "question": null
+  },
+  "details": {
+    "original": 1,
+    "urgent": true,
+    "intent": "confirm",
+    "repeat": 0,
+    "ask": "problem"
+  },
+  "reason": "Safety concern • dispatch blocked",
+  "human_required": true,
+  "offer": null,
+  "source": null,
+  "engine": "Rules",
+  "ms": 68
+}
