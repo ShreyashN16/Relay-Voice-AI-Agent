@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-label="From speech to a grounded response">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#668577"/></marker></defs>
+<rect x="0" y="0" width="1200" height="540" rx="0" fill="#f5f7f3"/>
+<text x="38" y="40" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">RELAY   /   02  /  VOICE RUNTIME</text>
+<text x="38" y="80" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" text-anchor="start">From speech to a grounded response</text>
+<text x="38" y="108" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">A turn-based voice simulator with browser and Windows capture paths.</text>
+<rect x="38" y="161" width="254" height="143" rx="14" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="51" y="177" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="65" y="193" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Capture</text>
+<text x="65" y="220" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Windows device / browser</text>
+<text x="65" y="242" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">16 kHz mono PCM</text>
+<text x="65" y="264" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">End-of-speech or manual send</text>
+<rect x="328" y="161" width="254" height="143" rx="14" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="341" y="177" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="355" y="193" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Recognize</text>
+<text x="355" y="220" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Groq / Gnani speech</text>
+<text x="355" y="242" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Vosk offline fallback</text>
+<text x="355" y="264" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Optional local Whisper</text>
+<rect x="618" y="161" width="254" height="143" rx="14" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="631" y="177" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="645" y="193" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Understand</text>
+<text x="645" y="220" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">LangGraph turn state</text>
+<text x="645" y="242" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Rules + LangChain prompts</text>
+<text x="645" y="264" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Pydantic Facts schema</text>
+<rect x="908" y="161" width="254" height="143" rx="14" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="921" y="177" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="935" y="193" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Respond</text>
+<text x="935" y="220" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Policy and FAQ retrieval</text>
+<text x="935" y="242" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Gnani / device playback</text>
+<text x="935" y="264" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Text + measured timings</text>
+<path d="M292 233 L328 233" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M582 233 L618 233" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M872 233 L908 233" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="38" y="338" width="1124" height="139" rx="16" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<text x="60" y="369" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1">GUARDRAILS</text>
+<text x="60" y="401" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Slow or unavailable STT</text>
+<text x="60" y="427" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Bounded cloud wait</text>
+<text x="60" y="447" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Local or typed fallback</text>
+<text x="338" y="401" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Weak recognition</text>
+<text x="338" y="427" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Editable transcript</text>
+<text x="338" y="447" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Replay prompt; no silent approval</text>
+<text x="616" y="401" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Unverified answers</text>
+<text x="616" y="427" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">FAQ source or team question</text>
+<text x="616" y="447" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">No invented repair quote</text>
+<text x="894" y="401" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Scheduling writes</text>
+<text x="894" y="427" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Deterministic decision</text>
+<text x="894" y="447" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Transaction + unique constraint</text>
+<text x="38" y="516" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">English and Hindi supported; language/model/device quality varies.</text>
+<text x="1162" y="516" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">RELAY   •   MOCK APPOINTMENTS</text>
+</svg>
