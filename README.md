@@ -303,48 +303,4 @@ Applied AI · Voice Intelligence · Agentic Systems · Backend Engineering
 [GitHub](https://github.com/ShreyashN16) · [LinkedIn](https://www.linkedin.com/in/shreyash-shrikant-nimbhorkar)
 
 </div>
-'@ | Set-Content -Path "README.md" -Encoding UTF8
 
-# Clean supporting documentation language
-$doc = "docs\validation.md"
-
-if (Test-Path $doc) {
-    $content = Get-Content $doc -Raw
-
-    $content = $content.Replace(
-        "Validation and assignment coverage",
-        "System validation and regression testing"
-    ).Replace(
-        "Earlier Interview Edition",
-        "Earlier native-database build"
-    ).Replace(
-        "Mandatory cases",
-        "Regression scenarios"
-    ).Replace(
-        "Assignment deliverables",
-        "Engineering reference"
-    ).Replace(
-        "Use only the verified status of the target environment in your interview.",
-        "Interpret results within their recorded test environments."
-    )
-
-    Set-Content $doc $content -Encoding UTF8
-}
-
-# Commit each updated file separately
-$files = @("README.md", "docs/validation.md")
-
-foreach ($file in $files) {
-    if (Test-Path $file) {
-        git add -- $file
-        git diff --cached --quiet -- $file
-
-        if ($LASTEXITCODE -eq 1) {
-            git commit --only -m "Refine project documentation: $file" -- $file
-
-            if ($LASTEXITCODE -ne 0) {
-                throw "Commit failed for $file"
-            }
-        }
-    }
-}
