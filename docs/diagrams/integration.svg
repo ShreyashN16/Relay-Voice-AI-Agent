@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="830" viewBox="0 0 1200 830" role="img" aria-label="Connect Relay to a booking platform">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#668577"/></marker></defs>
+<rect x="0" y="0" width="1200" height="830" rx="0" fill="#f5f7f3"/>
+<text x="38" y="40" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">RELAY   /   04  /  INTEGRATION DESIGN</text>
+<text x="38" y="80" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" text-anchor="start">Connect Relay to a booking platform</text>
+<text x="38" y="108" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Proposed boundary for a production integration  •  Existing prototype routes shown in green.</text>
+<rect x="38" y="140" width="347" height="115" rx="14" fill="#e8eff7" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="51" y="156" width="4" height="32" rx="2" fill="#234d76"/>
+<text x="65" y="172" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Booking platform</text>
+<text x="65" y="199" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Bookings, technicians, opt-in</text>
+<text x="65" y="221" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Customer and operator identity</text>
+<rect x="426" y="140" width="347" height="115" rx="14" fill="#e8eff7" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="439" y="156" width="4" height="32" rx="2" fill="#234d76"/>
+<text x="453" y="172" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Relay gateway  •  proposed</text>
+<text x="453" y="199" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Authenticated REST adapter</text>
+<text x="453" y="221" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Signed webhooks + idempotency</text>
+<rect x="814" y="140" width="348" height="115" rx="14" fill="#e8eff7" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="827" y="156" width="4" height="32" rx="2" fill="#234d76"/>
+<text x="841" y="172" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Telephony  •  proposed</text>
+<text x="841" y="199" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Consented PSTN/IVR adapter</text>
+<text x="841" y="221" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">DTMF, audio, call status events</text>
+<path d="M385 197 L426 197" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M814 197 L773 197" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 255 L600 288" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="38" y="288" width="1124" height="179" rx="16" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<text x="57" y="317" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1">EXISTING FASTAPI / LANGGRAPH SERVICE</text>
+<text x="57" y="350" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Intake + availability</text>
+<text x="57" y="377" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">POST /api/customers</text>
+<text x="57" y="400" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">GET /api/availability</text>
+<text x="337" y="350" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Conversation</text>
+<text x="337" y="377" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">POST /api/turn/{id}</text>
+<text x="337" y="400" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">POST /api/transcribe</text>
+<text x="617" y="350" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Agent state</text>
+<text x="617" y="377" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Calling → Detail → Decision</text>
+<text x="617" y="400" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Human interrupt / resume</text>
+<text x="897" y="350" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Operations</text>
+<text x="897" y="377" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">GET /api/state</text>
+<text x="897" y="400" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">GET /api/database-evidence</text>
+<rect x="57" y="422" width="1084" height="29" rx="8" fill="#e9f4ed"/>
+<text x="599" y="441" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" text-anchor="middle">Future outgoing events: visit.confirmed  •  visit.cancelled  •  visit.rescheduled  •  review.required</text>
+<path d="M212 467 L212 493" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M600 467 L600 493" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M987 467 L987 493" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="38" y="493" width="347" height="109" rx="14" fill="#e8eff7" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="51" y="509" width="4" height="32" rx="2" fill="#234d76"/>
+<text x="65" y="525" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">PostgreSQL</text>
+<text x="65" y="552" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Customers, visits, techs, waiting list</text>
+<text x="65" y="574" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Schedule + response outbox</text>
+<rect x="426" y="493" width="347" height="109" rx="14" fill="#e9f4ed" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="439" y="509" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="453" y="525" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">MongoDB</text>
+<text x="453" y="552" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Turn transcripts + Facts JSON</text>
+<text x="453" y="574" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Decision reasons and node timing</text>
+<rect x="814" y="493" width="348" height="109" rx="14" fill="#fbf0dc" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="827" y="509" width="4" height="32" rx="2" fill="#9d6219"/>
+<text x="841" y="525" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Human review + observability</text>
+<text x="841" y="552" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Urgent cases and unknown questions</text>
+<text x="841" y="574" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">LangSmith traces and operator action</text>
+<rect x="38" y="632" width="1124" height="150" rx="16" fill="#102c24"/>
+<text x="60" y="662" fill="#d2ef95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" letter-spacing="1">FAILURE HANDLING</text>
+<text x="60" y="692" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Telephony / provider</text>
+<text x="60" y="719" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Timeout → retry or fallback</text>
+<text x="60" y="741" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Record no answer / invalid key</text>
+<text x="338" y="692" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Conflicting booking</text>
+<text x="338" y="719" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">409 + refreshed availability</text>
+<text x="338" y="741" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Keep previous reservation</text>
+<text x="616" y="692" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Document store outage</text>
+<text x="616" y="719" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">SQL event remains unsynced</text>
+<text x="616" y="741" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Retry by event ID</text>
+<text x="894" y="692" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Security / escalation</text>
+<text x="894" y="719" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Verify consent and signatures</text>
+<text x="894" y="741" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Human queue + audit trail</text>
+<text x="38" y="806" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Design only: production webhook receiver, authentication and PSTN are not implemented.</text>
+<text x="1162" y="806" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">RELAY   •   MOCK APPOINTMENTS</text>
+</svg>
