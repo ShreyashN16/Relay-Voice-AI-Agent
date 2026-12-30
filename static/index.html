@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>Relay Dispatch</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="wrap nav">
+      <strong class="brand"><b>ıΙı</b>Relay</strong>
+      <nav id="tabs"></nav>
+      <span class="user">RD</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="row">
+      <div>
+        <small id="date"></small>
+        <h1 id="title">Call studio</h1>
+      </div>
+      <div class="actions">
+        <button class="green" onclick="newCustomer()">+ Add customer</button>
+        <button onclick="openReport()">Call insights</button>
+        <button hidden id="findMic" onclick="findMic()">Find my mic</button>
+        <button onclick="window.open('/database.html','_blank','noopener')">Live databases</button>
+        <button onclick="checkVoice()">Voice check</button
+        ><button onclick="demoCall()">Play demo</button>
+        <button onclick="resetAll()">Reset</button
+        ><button class="green" onclick="campaign()">
+          ▷ &nbsp; Run 10 calls
+        </button>
+      </div>
+    </div>
+    <div id="counters"></div>
+    <section id="work"></section>
+    <footer id="foot"></footer>
+  </main>
+  <div id="toast" hidden></div>
+  <dialog id="jsonbox"></dialog>
+  <script src="/studio.js"></script>
+  <script src="/windows.js?v=dispatch2"></script>
+  <script src="/app.js?v=dispatch2"></script>
+</html>
