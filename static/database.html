@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relay · Live databases</title><link rel="stylesheet" href="/database.css"></head>
+<body>
+<header><div><a href="/">Relay</a><span> / Database inspector</span></div><a href="/" target="_blank" rel="noopener">Open Call Studio ↗</a></header>
+<main>
+<div class="top"><div><p class="eyebrow">MOCK CAMPAIGN · DIRECT DATABASE QUERIES</p><h1>Live database records</h1><p>Make a call in the studio and watch records update here.</p></div><div><label><input id="live" type="checkbox" checked> Refresh every 2s</label><button id="refresh">Refresh now</button><p id="updated" role="status">Connecting…</p></div></div>
+<p id="folder" role="status"></p><section class="metrics"><div><span>SQL engine</span><b id="sql">—</b></div><div><span>MongoDB</span><b id="mongo">—</b></div><div><span>Current SQL response events</span><b id="eventsCount">—</b></div><div><span>MongoDB documents (all campaigns)</span><b id="docCount">—</b></div><div><span>Duplicate technician slots</span><b id="dupes">—</b></div></section>
+<section><div class="section-head"><h2>Appointments</h2><code>SELECT id, appliance, day, status, reason FROM visits</code></div><div class="scroll"><table id="visits"></table></div></section>
+<section><div class="section-head"><h2>Technician schedule</h2><code>SELECT … FROM schedule JOIN technicians …</code></div><div class="scroll"><table id="schedule"></table></div></section>
+<section><div class="section-head"><h2>Call responses</h2><code>SELECT … FROM call_responses ORDER BY created DESC</code></div><p id="pending"></p><div class="scroll"><table id="events"></table></div></section>
+<section><details><summary>More relational tables (customers, technicians, waiting list)</summary><h2>Customers</h2><div class="scroll"><table id="customers"></table></div><h2>Technicians</h2><div class="scroll"><table id="technicians"></table></div><h2>Waiting list</h2><div class="scroll"><table id="waiting"></table></div></details></section>
+<section><div class="section-head"><h2>MongoDB transcript documents</h2><code id="mongoQuery">db.turns.find().sort({at: -1}).limit(8)</code></div><label><input id="humans" type="checkbox"> Show latest 8 escalations</label><p id="humanCount"></p><div id="docs"></div></section>
+</main><script src="/database.js"></script>
+</body></html>
