@@ -1,0 +1,34 @@
+{
+  "vosk-model-small-en-in-0.4": {
+    "README": "91074f233ab90e2d5c82c8a8ffd45d8c2cd9bf30c1d448f88556ff84daa25f70",
+    "am/final.mdl": "443be3283c6112fbb5628807f84e0f5b369056ea59fcbc5ce73b8dfe10e9e893",
+    "conf/mfcc.conf": "f4b7deca59c6f7076708a0c27f4000507db272c1233dadbce59cf8934b0d1b04",
+    "conf/model.conf": "dd7178da0e99fdbe489816c1e9702c3daa28e02accacc2993e0becb7af33b80c",
+    "graph/Gr.fst": "13cf46500ed9bf75e67bda2ecb3e6442f33db4c9ef0ba6b55414454b30b7e85c",
+    "graph/HCLr.fst": "e3a011f91b31c1c7fab8ee26bbbefc2896967789411c888d08e164fe70ff0d77",
+    "graph/disambig_tid.int": "d4e5cca8ecc7062a10f1458209c884957db77ef4aee84e51f641400b3c4a0493",
+    "graph/phones/word_boundary.int": "08f6f114ca793823ada97d41026532a2458b96a63b8a690e440a5e07a256301e",
+    "ivector/final.dubm": "37581005e41a33711e70b25de9badfe25fdf832285da09afde4fe9f591584cbe",
+    "ivector/final.ie": "8203f44c17fc9c5ca630d5198dbdac0aeba070b0623a48598abf363083286a76",
+    "ivector/final.mat": "c066674f26aefe3d3bdfadca85aec7d4dd9f5b584ad3d4712852893e8a31063a",
+    "ivector/global_cmvn.stats": "c057702cbafa978adf8123c7ed4367ea3d65fbb84f2bcd5f58a94b0d5bb37058",
+    "ivector/online_cmvn.conf": "a2f3571754b64297cb7efb2e7ca3df61995c5a45fcbb97188f90613552bb2dfe",
+    "ivector/splice.conf": "9f0c5f7c82d18eaf25d8bce470efa9f7741f88411fe428774bc0a9bb69a24756"
+  },
+  "vosk-model-small-hi-0.22": {
+    "README": "9ffae7d857a7671a0a53b9f6f432e7c312459fde02ca1f139d808fffc3d2644a",
+    "am/final.mdl": "c5d7ea51a074bc64430137a74fc8a0a06097df485a3d356cf37d2d78ef6bd712",
+    "conf/mfcc.conf": "31dab8bb1dea9b33e039988ac079dfe5d50ebaa4a94826b9f9adc8fe84b147c6",
+    "conf/model.conf": "d8d91d310a9659fed2d89f8ea4996af6163a43c3ab008cd278e4264120551712",
+    "graph/Gr.fst": "9b219e22fc7d3033ba1b175757a700d8f02139d75d7f57cc12bc318d53038ccf",
+    "graph/HCLr.fst": "4f36aad2566853473603abc66fac3985eff0860229c465540b348c22fcbbb4f5",
+    "graph/disambig_tid.int": "3f87fd5a92742b3827d2da31dae0874c4077e9f0011e507423b6f876d743e37b",
+    "graph/phones/word_boundary.int": "b8f981d84d8765fb15003ac54ec0f9599efa65a00d6d4d60086e5969ad45ff01",
+    "ivector/final.dubm": "e495541a7e99e78a42cd098adfd94a72b6118a8c0d3c5ea8fe17436b578c55d4",
+    "ivector/final.ie": "89d91ca6e99e7e4f067b3ef8ac1faa9ba73276c225d927aaa296492a03a639b7",
+    "ivector/final.mat": "3009aea21b59ad36f86c89d68dd152264aa3a784260dbdace823d991f3ff71b4",
+    "ivector/global_cmvn.stats": "a056b7592116d4a5e5fc6f872f8398190878bb6690bf486827fa79dabaf33f97",
+    "ivector/online_cmvn.conf": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "ivector/splice.conf": "9f0c5f7c82d18eaf25d8bce470efa9f7741f88411fe428774bc0a9bb69a24756"
+  }
+}
