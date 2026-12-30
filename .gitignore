@@ -1,0 +1,44 @@
+# Credentials and machine-local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+secrets.json
+# Local runtime and database records
+data/
+live/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.log
+# Generated Python and tooling files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+# Optional large model downloads
+models/ggml-base.*
+*.partial
+*.zip
+# Old patch backups and installers
+relay_backup_*/
+Relay_Conversation_Fix.py
+relay_fix.py
+APPLY_PATCH.bat
+.submission-local/
+*.pyc
+Prepare_Relay_GitHub.py
