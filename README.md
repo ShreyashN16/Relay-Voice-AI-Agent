@@ -1,188 +1,350 @@
+Set-Location "D:\Relay-Voice-AI-GitHub"
+
+@'
 <div align="center">
 
-# Relay — Voice AI for Repair Dispatch
+# Relay
 
-**Confirm visits. Capture repair details. Allocate technician time.**
+### Intelligent Voice AI for Service Operations
 
-![Relay system overview](docs/diagrams/overview.svg)
+Automate customer conversations, appointment management and technician dispatch through a multilingual, stateful AI agent system.
 
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](requirements.txt)
-[![LangGraph](https://img.shields.io/badge/LangGraph-stateful%20agents-12664a)](workflow.py)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-transactions-336791?logo=postgresql&logoColor=white)](schema.sql)
-[![MongoDB](https://img.shields.io/badge/MongoDB-turn%20documents-168c52?logo=mongodb&logoColor=white)](storedb.py)
-[![Evaluation](https://img.shields.io/badge/Assignment%20cases-8-12664a)](docs/validation.md)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Agent_Orchestration-1A4731?style=flat-square)
+![LangChain](https://img.shields.io/badge/LangChain-Structured_AI-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white)
 
-[**Demo video**](demo/VisitPilot-Demo.mp4) · [Quick start](#quick-start-windows) · [Agent flow](#agent-architecture) · [Integration design](docs/Integration.pdf) · [Validation](docs/validation.md)
+[Watch Demo](demo/VisitPilot-Demo.mp4) · [Architecture](#system-architecture) · [Installation](#getting-started) · [Documentation](#documentation)
 
 </div>
 
-## Problem and solution
+---
 
-A repair service has 10 visits booked for tomorrow, three technicians and four waiting customers. Unconfirmed visits waste technician time. Relay simulates the outbound call, gathers repair details in English or Hindi, and produces a qualified dispatch schedule with an auditable reason for each decision. It preserves the original reservation until a replacement is accepted, offers freed slots to eligible waiting customers, and escalates urgent cases.
+![Relay Call Studio](docs/screenshots/studio.png)
 
-**Scope:** local text and voice simulation using fictional customers. There are no external telephone calls, real customer records or production authentication. The booking-platform connection is a design deliverable.
+## Overview
 
-![Call studio showing an approved mock visit](docs/screenshots/studio.png)
-<sub>Captured in the earlier Interview Edition browser validation. Dates are illustrative and the current recovery patch is documented below.</sub>
+Relay is a local Voice AI platform that brings conversational intelligence and operational decision-making into a unified service management system.
 
-## Quick start (Windows)
+It handles appointment confirmations, cancellations, rescheduling, appliance fault collection and technician allocation through natural English and Hindi conversations.
 
-**Requirements:** Windows x64, Python 3.12 with the Python launcher, internet for first-time dependencies and database binaries. A microphone is optional. No Docker Desktop required.
+The system combines model-assisted language understanding with deterministic business rules, structured outputs, database transactions and human oversight.
 
-1. Clone or download the repository.
-2. Run the native database launcher from its root.
+## Core capabilities
 
-   ```powershell
-   .\START_WITH_DATABASES.bat
-   ```
-
-   On the first run, the launcher installs Python packages into `.venv` and finds installed PostgreSQL/MongoDB binaries or downloads them into the ignored `data/native/` folder (roughly 1 GB). It picks available loopback ports. Open the URL printed after **Relay ready**.
-
-3. In a second terminal, verify the running services.
-
-   ```powershell
-   .\CHECK_RUNNING.bat
-   ```
-
-   Open **Live databases** in Call Studio to inspect actual SQL rows, MongoDB documents and duplicate-slot counts.
-
-For a lightweight rehearsal, run `START_WINDOWS.bat` (SQLite mode). This is a fallback and does not demonstrate PostgreSQL + MongoDB.
-
-**Optional provider setup:** run `SETUP_KEYS.bat` and enter your own Gnani, Groq, Gemini and LangSmith keys. Never commit `.env`. See [native database setup and troubleshooting](NATIVE_DATABASES.md). To install missing offline recognition models, run `.\.venv\Scripts\python.exe scripts/fetch_models.py` after startup. Text mode works without them.  For optional long-reply local Whisper, run `ENABLE_LOCAL_WHISPER.bat` after startup.
-
-## Demonstrate in two minutes
-
-| Step | What to do | Expected evidence |
-|---|---|---|
-| Confirm and collect | Select V01 → press 1 → “My AC is leaking near City Mall, nine to eleven” → approve the read-back | Structured problem, landmark, slot and confirmed status |
-| Reschedule | Ask for a different date or available slot → approve | Old reservation retained until approval, new allocation checked |
-| Recover capacity | Cancel V10 → select waiting customer V13 and accept the offered slot | Released slot offered in queue order, no double booking |
-| Grounded FAQ | Ask “What is the inspection fee?” | ₹299 inspection fee, source P1; parts separate |
-| Human handoff | On another visit report “There is a burning smell” | Urgent case, dispatch blocked, human review |
-| Verify persistence | Open Live databases and run eight checks under Call insights | PostgreSQL rows, MongoDB turn documents, independent test results |
-
-The mock campaign's date is calculated in `Asia/Kolkata`. For a fresh seed, use Reset only on a disposable demo campaign; it deletes current SQL entries and retains archived MongoDB turns.
-
-## Agent architecture
-
-![LangGraph agent workflow with recovery and human interrupts](docs/diagrams/agent-flow.svg)
-
-| Agent | Implementation | Responsibility |
-|---|---|---|
-| Calling | [workflow.py](workflow.py) | Menu (1 confirm / 2 cancel / 3 reschedule), wrong key and no-answer records |
-| Detail | [language.py](language.py), [speech_fields.py](speech_fields.py) | Bilingual extraction through rules, LangChain prompts and Pydantic structured output |
-| Decision | [workflow.py](workflow.py), [recovery.py](recovery.py), [storedb.py](storedb.py) | Availability, approval, cancellation, waiting-list recovery, response and one-line reason |
-
-LangGraph uses a typed `Turn` state, conditional routing and SQLite checkpoints for interrupts. The operator can hold, cancel or reopen eligible reviews. A knowledge gap queues a question independently; it does not need to terminate an otherwise valid booking.
-
-<details>
-<summary><strong>Voice pipeline and resilience</strong></summary>
-
-![Voice pipeline](docs/diagrams/voice-runtime.svg)
-
-Browser or native Windows microphone capture feeds a WAV transcription endpoint. Groq/Gnani can provide cloud transcription, with Vosk offline and optional local Whisper when available. LangChain assists ambiguous extraction and read-only intent classification. The agent validates fields before scheduling. Gnani or device speech plays the response. Typed replies and keypad inputs remain available, and transcript review is used for uncertain recognition. Timings in Call insights are measurements of the relevant stages, with no fixed real-world latency guarantee.
-
-</details>
-
-## RAG / FAQ grounding
-
-The curated bilingual knowledge base in [language.py](language.py) uses LangChain documents, phrase-based retrieval and approved answers. No vector service is required for the four-document corpus.
-
-| Source | Mock FAQ / price |
+| Capability | Description |
 |---|---|
-| P1 | Inspection ₹299, parts separate |
-| P2 | Basic AC servicing ₹599, excluding parts |
-| F1 | Cash or UPI |
-| F2 | Service 09:00–18:00, break 13:00–14:00 |
+| Conversational Voice AI | Microphone-based conversations with speech recognition, synthesized responses and text fallback |
+| Multi-agent orchestration | Stateful LangGraph workflows with conditional routing and human intervention |
+| Multilingual understanding | English, Hindi and mixed-language customer responses |
+| Intelligent scheduling | Technician availability, skill matching, appointment modifications and conflict prevention |
+| Waiting-list management | Recovery of released appointment slots through eligible waiting customers |
+| Grounded knowledge retrieval | Verified service information and pricing through bilingual FAQ retrieval |
+| Human-in-the-loop | Safety escalation, unresolved scheduling conflicts and independent question follow-up |
+| Observability | Agent decisions, execution timings, structured events and LangSmith integration |
+| Persistent storage | PostgreSQL transactions and MongoDB conversation documents |
 
-An unknown total repair cost is not equated with the inspection fee. The system acknowledges the knowledge gap and queues the question for a human. Ordinary misunderstandings can be clarified; urgent reports, opt-out, explicit handoff or four unresolved slot conflicts have separate policies.
+## System architecture
 
-## Data and scheduling integrity
+![Relay Agent Architecture](docs/diagrams/agent-flow.svg)
 
-![Database model and transactional outbox](docs/diagrams/storage-model.svg)
+Relay separates conversation processing into three specialized agents.
 
-- **PostgreSQL** ([schema](schema.sql)) owns structured customers, visits, technicians, waiting list, reservations, intake tokens and call-response outbox rows. Transactions and `UNIQUE(tech, day, slot)` prevent two reservations for a technician in the same window. Availability checks consider date and appliance skill.
-- **MongoDB** (`visitpilot.turns`) stores nested transcripts, extraction, decision reason, human-required flag, FAQ source and node timing. Its document model suits optional and evolving conversation fields.
-- **Outbox:** a turn and its scheduling effects commit in SQL first. Mongo documents are upserted by event ID; failed writes remain unsynced for retry. Live JSON snapshots are independent reads, so the stores can differ temporarily.
+| Agent | Responsibility |
+|---|---|
+| Calling Agent | Captures customer intent, keypad selections and call outcomes |
+| Detail Agent | Extracts appliance issues, landmarks, dates and preferred time windows into validated structured data |
+| Decision Agent | Evaluates availability, manages reservations, applies business rules and generates explainable outcomes |
 
-**Required SQL query:** [tomorrow's dispatch schedule by technician](docs/schedule.sql).
+LangGraph maintains conversation state and supports conditional routing, checkpoints and resumable human interrupts.
+
+Language models assist interpretation of customer responses. A deterministic scheduling layer validates availability and controls reservation changes.
+
+### Voice processing pipeline
+
+![Relay Voice Pipeline](docs/diagrams/voice-runtime.svg)
+
+The speech pipeline supports cloud and offline recognition paths, including:
+
+- Groq and Gnani speech recognition.
+- Vosk offline recognition.
+- Optional local Whisper transcription.
+- Groq and Gemini model-assisted language understanding.
+- Gnani or device-based speech synthesis.
+- Editable transcripts, keypad inputs and typed responses.
+
+Provider availability and device quality influence recognition accuracy and response latency.
+
+## Conversational intelligence
+
+Relay supports multi-turn interaction, contextual field extraction and changes in customer preferences.
+
+For example, a customer can respond:
+
+> Yes, my AC is leaking water. I live near City Mall and would prefer a morning appointment.
+
+The system extracts the repair issue, landmark and preferred time, checks technician availability and requests confirmation before committing a reservation.
+
+It also supports:
+
+- Clarification of incomplete or ambiguous information.
+- Preservation of previously collected details.
+- Alternative appointment suggestions.
+- Read-back verification before scheduling.
+- Recovery from irrelevant responses.
+- Grounded answers to service-related questions.
+- Explicit escalation for urgent or unresolved situations.
+
+## Data architecture
+
+![Relay Database Architecture](docs/diagrams/storage-model.svg)
+
+Relay uses a hybrid persistence architecture.
+
+### PostgreSQL
+
+Stores structured operational data:
+
+- Customers and service visits.
+- Technicians and appointment reservations.
+- Waiting-list entries.
+- Call responses and transactional events.
+
+A database-level uniqueness constraint protects technician availability:
 
 ```sql
-SELECT t.name AS technician, s.day, s.slot, v.id, c.name, v.appliance, v.reason
-FROM schedule s JOIN technicians t ON t.id = s.tech
-JOIN visits v ON v.id = s.visit JOIN customers c ON c.id = v.id
-WHERE s.day = (CURRENT_TIMESTAMP AT TIME ZONE 'Asia/Kolkata')::date + 1
-  AND v.status IN ('Confirmed', 'Rescheduled')
-ORDER BY t.id, s.slot;
+UNIQUE (tech, day, slot)
 ```
 
-**Required MongoDB query:**
+Scheduling changes are committed through transactions to maintain consistency.
 
-```javascript
-db.getSiblingDB("visitpilot").turns.find({human_required: true})
-```
+### MongoDB
 
-See [saved mock document](docs/mongo-example.json) and [human escalation query](docs/human.js).
+Stores flexible conversation documents containing:
+
+- Customer utterances and agent responses.
+- Extracted information.
+- Agent decisions and reasoning.
+- Human escalation indicators.
+- Processing metrics and event metadata.
+
+A transactional outbox pattern supports retryable synchronization between the relational and document stores.
 
 <details>
 <summary><strong>Live database inspector</strong></summary>
 
-![PostgreSQL and MongoDB direct-query inspector](docs/screenshots/database.png)
-<sub>Actual native DB validation capture from the earlier build, with two persisted turns and zero duplicate technician windows.</sub>
+![Live Database Inspector](docs/screenshots/database.png)
 
-The desktop launcher refreshes `live/SQL.json` and `live/MongoDB.json` approximately every two seconds. These are inspection snapshots and stay local. The earlier runtime log is [here](docs/evidence/prior-native-runtime.txt).
+The database inspector queries PostgreSQL and MongoDB independently, exposing appointment records, conversation documents and scheduling conflicts.
 
 </details>
 
-## Validation and observability
+## Knowledge retrieval
 
-| Case | Expected route in the recovery build |
+Relay implements lightweight retrieval-augmented generation using a curated bilingual service knowledge base.
+
+The retrieval layer provides approved answers for supported topics, including inspection fees, service charges, payment methods and operating hours.
+
+Unknown repair estimates are referred for human follow-up. Unsupported pricing information is never treated as a verified quote.
+
+## Technology stack
+
+| Layer | Technologies |
 |---|---|
-| 1 · presses 7 | Invalid key recorded; repeat menu |
-| 2 · no answer | Retry; retain unconfirmed reservation |
-| 3 · confirms then unavailable | Clarify cancellation or move; withhold dispatch |
-| 4 · sometime after lunch | Ask for a specific time |
-| 5 · full slot | Offer eligible alternatives |
-| 6 · burning smell | Urgent human handoff |
-| 7 · unknown total repair cost | No invented quote; queue a question |
-| 8 · do not call again | Suppress calls; non-call review |
+| Backend | Python, FastAPI, Uvicorn |
+| Agent orchestration | LangGraph |
+| LLM integration | LangChain, Groq, Gemini |
+| Speech processing | Gnani, Groq, Vosk, optional Whisper |
+| Structured validation | Pydantic |
+| Relational storage | PostgreSQL, SQLAlchemy |
+| Document storage | MongoDB, PyMongo |
+| Frontend | JavaScript, HTML, CSS, Web Audio |
+| Observability | LangSmith, execution metrics |
+| Testing | Pytest, scenario evaluation |
 
-The conversation recovery snapshot passed **127 automated tests** in SQLite and all **8 mandatory scenarios**. The earlier Interview Edition passed **118 tests** separately with native PostgreSQL + MongoDB. See [validation details and captured evidence](docs/validation.md) for build-specific scope and the [Call insights capture](docs/screenshots/insights.png).
+## Getting started
+
+### Prerequisites
+
+- Windows x64.
+- Python 3.12.
+- Internet access for initial dependencies.
+- Microphone for voice interaction, optional for text mode.
+
+### Installation
+
+Clone the repository:
 
 ```powershell
-.\.venv\Scripts\python.exe scenario_check.py
-.\.venv\Scripts\python.exe -m pytest -q
+git clone https://github.com/ShreyashN16/Relay-Voice-AI-Agent.git
+cd Relay-Voice-AI-Agent
 ```
 
-Do not set `TEST_DATABASE_URL` or `TEST_MONGO_URL` to a live application database. The eight-case command uses a temporary isolated SQLite campaign. For safely isolated native test configuration see the validation guide.
+Launch with native PostgreSQL and MongoDB:
 
-**LangSmith:** [trace evidence and generation instructions](docs/traces/README.md). `trace_demo.py` rehearses a successful confirmation and a deliberate schema validation failure. Hosted run links require an authorized LangSmith account.
+```powershell
+.\START_WITH_DATABASES.bat
+```
 
-**Fine-tuning dataset:** [training.jsonl](training.jsonl) includes 10 bilingual input/output examples. No training is required or claimed.
+The launcher prepares the Python environment, locates or downloads database binaries and starts the application on an available local port.
 
-## Integration design
+Docker Desktop is not required.
 
-[**Open the one-page integration PDF**](docs/Integration.pdf)
+### Configure AI providers
 
-![Booking-platform integration boundary](docs/diagrams/integration.svg)
+```powershell
+.\SETUP_KEYS.bat
+```
 
-The proposed production adapter uses authenticated booking APIs, signed telephony/booking webhooks, idempotent events and explicit failure handling. The implemented local API routes are separated from planned external integration. See [API and failure notes](docs/integration.md).
+Configure your own API keys based on the providers you intend to use.
 
-See the [submission preparation check](docs/submission-check.md) for this folder's source fingerprint and local test status.
-
-## Repository map
-
-| Area | Key files |
+| Environment variable | Purpose |
 |---|---|
-| API and operator UI | `main.py`, `operations.py`, `static/` |
-| Agents and recovery | `workflow.py`, `language.py`, `recovery.py`, `speech_fields.py` |
-| Voice providers | `providers.py`, `local_voice.py`, `winmic.py` |
-| Storage and startup | `storedb.py`, `schema.sql`, `launch.py`, `native_db.py` |
-| Evaluation and traces | `tests/`, `scenario_check.py`, `trace_demo.py`, `training.jsonl` |
-| Deliverables | `docs/`, `demo/` |
+| `GROQ_API_KEY` | Language inference and speech transcription |
+| `GEMINI_API_KEY` | Language inference |
+| `GNANI_API_KEY` | Speech services |
+| `LANGSMITH_API_KEY` | Hosted execution tracing |
 
-For the interview, start with the demo video and the agent flow, then show a real turn causing a database change. Keep the app bound to localhost and use mock data. Physical microphone quality, cloud limits and hosted trace permissions depend on the target environment.
+Credentials remain in a private `.env` file.
+
+For offline recognition models:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/fetch_models.py
+```
+
+For lightweight local operation with SQLite:
+
+```powershell
+.\START_WINDOWS.bat
+```
+
+## Integration architecture
+
+![Relay Integration Architecture](docs/diagrams/integration.svg)
+
+The proposed external integration connects booking platforms, telephony services, service management APIs and operator workflows.
+
+The local API implements appointment management, speech processing, conversation turns and database inspection. External telephony, signed webhooks and production authentication are documented as proposed extensions.
+
+[View detailed integration architecture](docs/Integration.pdf)
+
+## Evaluation and observability
+
+Relay includes automated regression tests, structured-output validation, scheduling conflict checks and conversation recovery scenarios.
+
+Recorded reference results:
+
+| Evaluation | Result |
+|---|---|
+| SQLite conversation recovery suite | 127 tests passed |
+| Conversation scenario suite | 8/8 passed |
+| Earlier native database integration suite | 118 tests passed |
+
+These results refer to the recorded builds and environments described in the validation documentation.
+
+Run the tests:
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scenario_check.py
+```
+
+![Agent Execution Insights](docs/screenshots/insights.png)
+
+Hosted tracing can be configured through LangSmith. Local execution logs and node-level timings remain available without hosted tracing.
+
+## Documentation
+
+| Resource | Description |
+|---|---|
+| [Agent architecture](docs/diagrams/agent-flow.svg) | State transitions and conditional routing |
+| [Voice pipeline](docs/diagrams/voice-runtime.svg) | Speech processing and provider resilience |
+| [Database schema](schema.sql) | Relational structure and integrity constraints |
+| [Scheduling query](docs/schedule.sql) | Technician-wise schedule retrieval |
+| [MongoDB example](docs/mongo-example.json) | Conversation event structure |
+| [Integration design](docs/Integration.pdf) | External platform architecture |
+| [Validation](docs/validation.md) | Regression scenarios and recorded results |
+| [Native database guide](NATIVE_DATABASES.md) | Database configuration and troubleshooting |
+
+## Project structure
+
+```text
+Relay/
+├── main.py              # FastAPI application
+├── workflow.py          # LangGraph orchestration
+├── language.py          # NLP and grounded retrieval
+├── recovery.py          # Conversation recovery
+├── providers.py         # AI provider integrations
+├── winmic.py            # Native microphone interface
+├── local_voice.py       # Offline speech processing
+├── storedb.py           # Database persistence
+├── schema.sql           # PostgreSQL schema
+├── static/              # Web application
+├── tests/               # Automated tests
+├── docs/                # Technical documentation
+└── demo/                # Product walkthrough
+```
+
+## Project scope
+
+Relay runs as a local service operations simulator using fictional records. Live telephone calling, authenticated multi-user deployment and external booking platform connections are future integration possibilities.
 
 ---
 
-**Shreyash Shrikant Nimbhorkar** · AI/ML Intern Assignment · [GitHub](https://github.com/ShreyashN16)
+<div align="center">
+
+**Built by [Shreyash Shrikant Nimbhorkar](https://github.com/ShreyashN16)**
+
+Applied AI · Voice Intelligence · Agentic Systems · Backend Engineering
+
+[GitHub](https://github.com/ShreyashN16) · [LinkedIn](https://www.linkedin.com/in/shreyash-shrikant-nimbhorkar)
+
+</div>
+'@ | Set-Content -Path "README.md" -Encoding UTF8
+
+# Clean supporting documentation language
+$doc = "docs\validation.md"
+
+if (Test-Path $doc) {
+    $content = Get-Content $doc -Raw
+
+    $content = $content.Replace(
+        "Validation and assignment coverage",
+        "System validation and regression testing"
+    ).Replace(
+        "Earlier Interview Edition",
+        "Earlier native-database build"
+    ).Replace(
+        "Mandatory cases",
+        "Regression scenarios"
+    ).Replace(
+        "Assignment deliverables",
+        "Engineering reference"
+    ).Replace(
+        "Use only the verified status of the target environment in your interview.",
+        "Interpret results within their recorded test environments."
+    )
+
+    Set-Content $doc $content -Encoding UTF8
+}
+
+# Commit each updated file separately
+$files = @("README.md", "docs/validation.md")
+
+foreach ($file in $files) {
+    if (Test-Path $file) {
+        git add -- $file
+        git diff --cached --quiet -- $file
+
+        if ($LASTEXITCODE -eq 1) {
+            git commit --only -m "Refine project documentation: $file" -- $file
+
+            if ($LASTEXITCODE -ne 0) {
+                throw "Commit failed for $file"
+            }
+        }
+    }
+}
