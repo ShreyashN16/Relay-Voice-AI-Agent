@@ -1,0 +1,6 @@
+Local rehearsal only. Set LANGSMITH_TRACING and LANGSMITH_API_KEY to upload.
+Confirmed
+Expected validation failure: 1 validation error for Facts
+slot
+  Input should be less than or equal to 3 [type=less_than_equal, input_value=99, input_type=int]
+    For further information visit https://errors.pydantic.dev/2.13/v/less_than_equal
