@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="382" viewBox="0 0 1200 382" role="img" aria-label="Repair appointments, resolved in conversation">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#668577"/></marker></defs>
+<rect x="0" y="0" width="1200" height="382" rx="0" fill="#f5f7f3"/>
+<text x="38" y="40" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">RELAY   /   VOICE AI</text>
+<text x="38" y="80" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" text-anchor="start">Repair appointments, resolved in conversation</text>
+<text x="38" y="108" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">A local multilingual dispatch simulator built around three cooperating agents.</text>
+<rect x="38" y="137" width="1124" height="187" rx="18" fill="#102c24"/>
+<text x="72" y="209" fill="#d2ef95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="47" font-weight="700" text-anchor="start">10</text>
+<text x="72" y="239" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Scheduled visits</text>
+<text x="72" y="264" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Tomorrow in India time</text>
+<text x="275" y="209" fill="#d2ef95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="47" font-weight="700" text-anchor="start">03</text>
+<text x="275" y="239" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Technicians</text>
+<text x="275" y="264" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Skills and slot checks</text>
+<text x="478" y="209" fill="#d2ef95" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="47" font-weight="700" text-anchor="start">04</text>
+<text x="478" y="239" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Waiting customers</text>
+<text x="478" y="264" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Eligible slot recovery</text>
+<path d="M688 165 L688 294" fill="none" stroke="#467662" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="723" y="168" width="13" height="13" rx="4" fill="#d2ef95"/>
+<text x="748" y="180" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Calling</text>
+<text x="866" y="180" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Confirm • cancel • move</text>
+<rect x="723" y="216" width="13" height="13" rx="4" fill="#d2ef95"/>
+<text x="748" y="228" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Detail</text>
+<text x="866" y="228" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Problem • landmark • time</text>
+<rect x="723" y="264" width="13" height="13" rx="4" fill="#d2ef95"/>
+<text x="748" y="276" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Decision</text>
+<text x="866" y="276" fill="#c1d6c9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">Schedule • reason • handoff</text>
+<text x="38" y="358" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">LANGGRAPH  /  LANGCHAIN  /  FASTAPI  /  POSTGRESQL  /  MONGODB</text>
+<text x="1162" y="358" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">RELAY   •   MOCK APPOINTMENTS</text>
+</svg>
