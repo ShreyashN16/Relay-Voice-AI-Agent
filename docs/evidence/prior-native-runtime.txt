@@ -1,0 +1,14 @@
+Relay desktop http://127.0.0.1:8046/
+PASS PostgreSQL query
+PASS MongoDB query
+PASS No duplicate technician slots
+PASS No pending document writes
+Response rows: 2 MongoDB archive: 2
+PASS Live folder SQL.json
+PASS Live folder MongoDB.json
+Windows microphone inputs detected: 0
+PASS Offline English recognition returned words for bundled audio
+Sample transcript from Whisper local : My air conditioner is leaking their city mall.
+Expected sample: my air conditioner is leaking near City Mall. Check words manually.
+PASS Eight isolated assignment scenarios
+Test your physical mic and speaker in Voice check. Cloud accounts use CHECK_SERVICES.bat.
