@@ -1,0 +1,6 @@
+1 Details False False
+How much will the repair cost? Details True False
+Yes Details False False
+AC leaking near City Mall, nine to eleven Verify False False
+yes Confirmed False False
+Browser passed
