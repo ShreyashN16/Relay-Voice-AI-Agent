@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="795" viewBox="0 0 1200 795" role="img" aria-label="One turn through the LangGraph workflow">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#668577"/></marker></defs>
+<rect x="0" y="0" width="1200" height="795" rx="0" fill="#f5f7f3"/>
+<text x="38" y="40" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="start" letter-spacing="2">RELAY   /   01  /  AGENT FLOW</text>
+<text x="38" y="80" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="700" text-anchor="start">One turn through the LangGraph workflow</text>
+<text x="38" y="108" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Stateful routing with explicit approval before a new reservation is committed.</text>
+<rect x="509" y="131" width="182" height="29" rx="14" fill="#e9f4ed"/>
+<text x="600.0" y="151" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">START   •   New reply</text>
+<path d="M600 160 L600 181" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="454" y="181" width="292" height="108" rx="14" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="467" y="197" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="481" y="213" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Calling agent</text>
+<text x="733" y="211" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">01</text>
+<text x="481" y="240" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Menu, keypad, no answer</text>
+<text x="481" y="262" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Produces intent or immediate reply</text>
+<path d="M454 235 L193 235 L193 321" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="310" y="224" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Immediate reply</text>
+<path d="M600 289 L600 321" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="616" y="310" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Needs extraction</text>
+<path d="M746 235 L1007 235 L1007 321" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="872" y="224" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Known intent</text>
+<rect x="42" y="321" width="302" height="113" rx="14" fill="#e9f4ed" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="55" y="337" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="69" y="353" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Reply and log</text>
+<text x="69" y="380" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Wrong key / retry / greeting</text>
+<text x="69" y="402" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">No dispatch approval</text>
+<rect x="454" y="321" width="292" height="113" rx="14" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="467" y="337" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="481" y="353" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Detail agent</text>
+<text x="733" y="351" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">02</text>
+<text x="481" y="380" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Rules + model-assisted extraction</text>
+<text x="481" y="402" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Structured Facts / missing fields</text>
+<rect x="856" y="321" width="302" height="113" rx="14" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="869" y="337" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="883" y="353" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Decision agent</text>
+<text x="1145" y="351" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">03</text>
+<text x="883" y="380" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Check slots and retrieve FAQ</text>
+<text x="883" y="402" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Return status + one-line reason</text>
+<path d="M746 377 L856 377" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1007 434 L1007 470 L165 470" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1007 470 L1020 470" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M193 434 L193 455 L165 455 L165 470" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M165 470 L165 516" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M443 470 L443 516" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M729 470 L729 516" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1020 470 L1020 516" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="38" y="499" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="start" letter-spacing="1">OUTCOMES</text>
+<rect x="42" y="516" width="246" height="137" rx="14" fill="#e9f4ed" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="55" y="532" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="69" y="548" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Continue call</text>
+<text x="69" y="575" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Ask missing field</text>
+<text x="69" y="597" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Offer alternate slot</text>
+<text x="69" y="619" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Read back / clarify</text>
+<rect x="310" y="516" width="266" height="137" rx="14" fill="#ffffff" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="323" y="532" width="4" height="32" rx="2" fill="#12664a"/>
+<text x="337" y="548" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Booking action</text>
+<text x="337" y="575" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Confirm after approval</text>
+<text x="337" y="597" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Cancel / move reservation</text>
+<text x="337" y="619" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Offer freed slot to queue</text>
+<rect x="598" y="516" width="262" height="137" rx="14" fill="#e8eff7" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="611" y="532" width="4" height="32" rx="2" fill="#234d76"/>
+<text x="625" y="548" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Question follow-up</text>
+<text x="625" y="575" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Verified FAQ → answer</text>
+<text x="625" y="597" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Unknown → team queue</text>
+<text x="625" y="619" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Booking may continue</text>
+<rect x="882" y="516" width="276" height="137" rx="14" fill="#fbf0dc" stroke="#c9d8ce" stroke-width="1"/>
+<rect x="895" y="532" width="4" height="32" rx="2" fill="#9d6219"/>
+<text x="909" y="548" fill="#183729" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Human interrupt</text>
+<text x="909" y="575" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Urgent / explicit request</text>
+<text x="909" y="597" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Opt-out / 4 slot conflicts</text>
+<text x="909" y="619" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Operator holds or resolves</text>
+<path d="M165 653 L165 680 L1020 680" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M443 653 L443 680" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M729 653 L729 680" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1020 653 L1020 680" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M600 680 L600 697" fill="none" stroke="#668577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="350" y="697" width="500" height="48" rx="14" fill="#102c24"/>
+<text x="600" y="727" fill="#ffffff" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">END TURN   •   persist status, transcript and decision</text>
+<text x="38" y="771" fill="#52685e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" text-anchor="start">Checkpointed handoff: LangGraph interrupt + Command(resume=...).</text>
+<text x="1162" y="771" fill="#12664a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="end">RELAY   •   MOCK APPOINTMENTS</text>
+</svg>
