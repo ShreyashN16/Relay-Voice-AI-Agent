@@ -1,0 +1,10 @@
+{"input": "Confirm tomorrow. AC leaking, near City Mall, 9 to 11.", "output": {"intent": "confirm", "problem": "AC leaking", "landmark": "City Mall", "slot": 0, "ambiguous": false, "urgent": false, "opt_out": false, "question": null}}
+{"input": "फ्रिज ठंडा नहीं कर रहा है", "output": {"intent": "unknown", "problem": "फ्रिज ठंडा नहीं कर रहा है", "landmark": null, "slot": null, "ambiguous": false, "urgent": false, "opt_out": false, "question": null}}
+{"input": "Machine leak ho rahi hai, mandir ke paas", "output": {"intent": "unknown", "problem": "Machine leak ho rahi hai", "landmark": "mandir", "slot": null, "ambiguous": false, "urgent": false, "opt_out": false, "question": null}}
+{"input": "Reschedule for 4 to 6 PM", "output": {"intent": "reschedule", "problem": null, "landmark": null, "slot": 3, "ambiguous": false, "urgent": false, "opt_out": false, "question": null}}
+{"input": "रद्द कर दो", "output": {"intent": "cancel", "problem": null, "landmark": null, "slot": null, "ambiguous": false, "urgent": false, "opt_out": false, "question": null}}
+{"input": "Lunch ke baad shayad", "output": {"intent": "unknown", "problem": null, "landmark": null, "slot": null, "ambiguous": true, "urgent": false, "opt_out": false, "question": null}}
+{"input": "जलने की गंध आ रही है", "output": {"intent": "unknown", "problem": "जलने की गंध", "landmark": null, "slot": null, "ambiguous": false, "urgent": true, "opt_out": false, "question": null}}
+{"input": "Please stop calling", "output": {"intent": "unknown", "problem": null, "landmark": null, "slot": null, "ambiguous": false, "urgent": false, "opt_out": true, "question": null}}
+{"input": "Actually main ghar par nahi rahunga", "output": {"intent": "absent", "problem": null, "landmark": null, "slot": null, "ambiguous": false, "urgent": false, "opt_out": false, "question": null}}
+{"input": "हाँ, दो से चार बजे", "output": {"intent": "confirm", "problem": null, "landmark": null, "slot": 2, "ambiguous": false, "urgent": false, "opt_out": false, "question": null}}
