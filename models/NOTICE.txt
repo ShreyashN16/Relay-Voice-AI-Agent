@@ -1,0 +1,5 @@
+Unmodified speech recognition model distributions from Alpha Cephei, licensed under Apache License 2.0.
+Project page https://alphacephei.com/vosk/models
+https://alphacephei.com/vosk/models/vosk-model-small-en-in-0.4.zip
+https://alphacephei.com/vosk/models/vosk-model-small-hi-0.22.zip
+See LICENSE.txt and the accompanying model README files.
